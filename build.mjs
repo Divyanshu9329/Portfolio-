@@ -1,8 +1,15 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { profile, projects, capabilities } from './content.mjs';
 
 const origin = process.env.PORTFOLIO_ORIGIN || 'https://divyanshu-pandey-engineering.nimblebunting.chatgpt.site';
 const dist = new URL('./dist/', import.meta.url);
+const [stylesheet, clientScript] = await Promise.all(['site.css', 'site.js'].map(async name => {
+  const path = 'assets/' + name;
+  const bytes = await readFile(new URL(path, dist));
+  const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
+  return `/${path}?v=${hash}`;
+}));
 const routes = [['Home', 'home'], ['Work', 'work'], ['About', 'about'], ['Experience', 'experience'], ['Skills', 'skills'], ['Contact', 'contact']];
 const esc = value => String(value).replace(/[&<>"']/g, character => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[character]));
 const link = (url, label, className = '') => `<a class="${className}" href="${esc(url)}">${esc(label)}</a>`;
@@ -35,9 +42,9 @@ function page({title, description, path, cover, schema, body}) {
       !matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('play-intro');
 })();
 </script>
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${stylesheet}">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script></head>
-<body${path === '/' ? ' class="portfolio-home"' : ''}>${path === '/' ? '<div class="opening-count" aria-hidden="true"><span class="opening-mark">dp.</span><span class="opening-number">00</span></div>' : ''}${nav}<main id="content">${body}</main>${footer}<script src="/assets/site.js" defer></script></body></html>`;
+<body${path === '/' ? ' class="portfolio-home"' : ''}>${path === '/' ? '<div class="opening-count" aria-hidden="true"><span class="opening-mark">dp.</span><span class="opening-number">00</span></div>' : ''}${nav}<main id="content">${body}</main>${footer}<script src="${clientScript}" defer></script></body></html>`;
 }
 
 function mockup(project) {
