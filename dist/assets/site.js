@@ -1,4 +1,50 @@
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+const root = document.documentElement;
+const themeToggle = document.querySelector('.theme-toggle');
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let chosenTheme = null;
+try { chosenTheme = localStorage.getItem('portfolio-theme'); } catch {}
+
+function applyTheme() {
+  const theme = chosenTheme === 'light' || chosenTheme === 'dark'
+    ? chosenTheme : systemTheme.matches ? 'dark' : 'light';
+  root.dataset.theme = theme;
+  themeToggle.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#101611' : '#f4f1e9';
+}
+
+if (themeToggle) {
+  applyTheme();
+  themeToggle.hidden = false;
+  themeToggle.addEventListener('click', () => {
+    chosenTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('portfolio-theme', chosenTheme); } catch {}
+    applyTheme();
+  });
+  systemTheme.addEventListener('change', applyTheme);
+  window.addEventListener('storage', event => {
+    if (event.key !== 'portfolio-theme' && event.key !== null) return;
+    chosenTheme = event.newValue;
+    applyTheme();
+  });
+}
+
+const openingNumber = document.querySelector('.opening-number');
+if (openingNumber && root.classList.contains('play-intro')) {
+  const start = performance.now();
+
+  function count(now) {
+    if (!root.classList.contains('play-intro')) return;
+    const progress = Math.min(1, Math.max(0, (now - start) / 780));
+    openingNumber.textContent = String(Math.round(100 * progress)).padStart(2, '0');
+    if (progress < 1) requestAnimationFrame(count);
+  }
+
+  document.addEventListener('focusin', () => root.classList.remove('play-intro'), { once: true });
+  requestAnimationFrame(count);
+}
+
+if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;

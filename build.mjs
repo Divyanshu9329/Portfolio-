@@ -11,7 +11,8 @@ const label = value => `<p class="label">${esc(value)}</p>`;
 const social = () => `${link(profile.github, 'GitHub')} ${link(profile.linkedin, 'LinkedIn')}`;
 const nav = `<a class="skip" href="#content">Skip to content</a>
 <header class="top shell"><a class="mark" href="/#home" aria-label="Divyanshu Pandey, home">DP<span>.</span></a>
-<nav aria-label="Main navigation">${routes.map(([name, id]) => link('/#' + id, name)).join('')} ${link(profile.resume, 'Résumé', 'resume-nav')}</nav></header>`;
+<nav aria-label="Main navigation">${routes.map(([name, id]) => link('/#' + id, name)).join('')} ${link(profile.resume, 'Résumé', 'resume-nav')}
+<button type="button" class="theme-toggle" hidden>Light mode</button></nav></header>`;
 const footer = `<footer class="shell footer"><a class="mark" href="/#home">DP<span>.</span></a><span>© 2026 Divyanshu Pandey</span><div>${social()} ${link('/#home', 'Home')}</div></footer>`;
 
 function page({title, description, path, cover, schema, body}) {
@@ -23,9 +24,20 @@ function page({title, description, path, cover, schema, body}) {
 <meta property="og:type" content="${path === '/' ? 'website' : 'article'}"><meta property="og:url" content="${esc(url)}">
 <meta property="og:image" content="${esc(origin)}/assets/${cover}-social.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f4f1e9">
+<script>
+(() => {
+  let savedTheme;
+  try { savedTheme = localStorage.getItem('portfolio-theme'); } catch {}
+  const root = document.documentElement;
+  root.dataset.theme = savedTheme === 'light' || savedTheme === 'dark'
+    ? savedTheme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  if (${path === '/'} && (!location.hash || location.hash === '#home') &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('play-intro');
+})();
+</script>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script></head>
-<body${path === '/' ? ' class="portfolio-home"' : ''}>${nav}<main id="content">${body}</main>${footer}<script src="/assets/site.js" defer></script></body></html>`;
+<body${path === '/' ? ' class="portfolio-home"' : ''}>${path === '/' ? '<div class="opening-count" aria-hidden="true"><span class="opening-mark">dp.</span><span class="opening-number">00</span></div>' : ''}${nav}<main id="content">${body}</main>${footer}<script src="/assets/site.js" defer></script></body></html>`;
 }
 
 function mockup(project) {
@@ -53,10 +65,12 @@ const home = page({
   body: `<div class="hero-band"><section class="shell hero" id="home">
   ${label('Software engineer · Indore, India')}
   <div class="hero-stage">
-  <figure class="portrait"><img src="/assets/portrait-960.webp" srcset="/assets/portrait-480.webp 480w, /assets/portrait-960.webp 960w" sizes="(max-width: 760px) 62vw, 32vw" width="960" height="1200" fetchpriority="high" alt="Black-and-white portrait of Divyanshu Pandey in a suit and tie"></figure>
+  <div class="hero-copy">
   <h1>Divyanshu<br>Pandey<span>.</span></h1>
   <p class="hero-line">I build for the web and think about what happens behind it.</p>
   ${link('#work','Explore work','hero-work')}
+  </div>
+  <figure class="portrait"><img src="/assets/portrait-960.webp" srcset="/assets/portrait-480.webp 480w, /assets/portrait-960.webp 960w" sizes="(max-width: 760px) 62vw, 32vw" width="960" height="1200" fetchpriority="high" alt="Black-and-white portrait of Divyanshu Pandey in a suit and tie"></figure>
   </div>
   <div class="hero-bottom"><p>Real-time collaboration, AI tools, and backend systems.</p><div class="profiles">${social()}</div></div>
   </section></div>
@@ -67,17 +81,17 @@ const home = page({
     ${projectExhibit(project)}</article>`).join('')}
   <aside class="other">${label('Additional work')}<div><h3>YouSpot</h3><p>In a three-person team, I worked on a decentralized streaming project with React, Solidity, and IPFS, contributing responsive UI and smart contract integration.</p>${link('https://github.com/Divyanshu9329/YouSpot-Block-a-Thon','View YouSpot on GitHub','text-link')}</div></aside>
   </div></section>
-  <section class="shell section split" id="about"><div>${label('About')}<h2>How I work<span>.</span></h2></div>
+  <section class="contrast-band" id="about"><div class="shell section split"><div>${label('About')}<h2>How I work<span>.</span></h2></div>
   <div class="prose"><p class="lead">I like to follow a feature all the way through, from what someone sees on screen to what gets stored and who can change it.</p>
   <p>My internship brought that into focus. Inventory, billing, and payroll each had rules that needed to hold up across the dashboard, the API, and the database.</p>
-  <p>I’m now exploring system design and how AI fits into products people use. Outside engineering, I’m interested in psychology, science, and finding clear ways to explain complex ideas.</p></div></section>
+  <p>I’m now exploring system design and how AI fits into products people use. Outside engineering, I’m interested in psychology, science, and finding clear ways to explain complex ideas.</p></div></div></section>
   <section class="shell section split" id="experience"><div>${label('Experience')}<h2>In practice<span>.</span></h2></div>
   <div class="prose">${label('Sep 2025 – Jan 2026 · Remote')}<h3>MERN Stack Intern</h3><p class="company">TechCoupling Solution LLP</p><p>Worked with the iMarble team on inventory, payroll, GST billing, and stock ledger modules. I designed JWT-based access controls, documented REST APIs, and helped debug and release features.</p>
   ${link('/work/imarble/','Read the iMarble case study','text-link')}</div></section>
   <section class="band" id="skills"><div class="shell section split"><div>${label('Technical capabilities')}<h2>Tools I use<span>.</span></h2></div>
   <dl class="skills">${capabilities.map(([name,value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl></div></section>
-  <section class="shell section split" id="achievements"><div>${label('Achievements')}<h2>Beyond the brief<span>.</span></h2></div>
-  <dl class="milestones"><div><dt>1st place · BLOCKATHON 2024</dt><dd>Led a team building a blockchain solution in a field of 50+ teams.</dd></div><div><dt>2nd place · DCC Hackathon 2024</dt><dd>Led frontend development for a real-time app built with React and Tailwind CSS.</dd></div><div><dt>Content Head · Blockchain Technology Club</dt><dd>Led awareness initiatives and helped organize 5+ events.</dd></div></dl></section>
+  <section class="contrast-band" id="achievements"><div class="shell section split"><div>${label('Achievements')}<h2>Beyond the brief<span>.</span></h2></div>
+  <dl class="milestones"><div><dt>1st place · BLOCKATHON 2024</dt><dd>Led a team building a blockchain solution in a field of 50+ teams.</dd></div><div><dt>2nd place · DCC Hackathon 2024</dt><dd>Led frontend development for a real-time app built with React and Tailwind CSS.</dd></div><div><dt>Content Head · Blockchain Technology Club</dt><dd>Led awareness initiatives and helped organize 5+ events.</dd></div></dl></div></section>
   <section class="shell section split" id="education"><div>${label('Education')}<h2>Where I studied<span>.</span></h2></div>
   <div class="prose">${label('2022–2026 · Indore')}<h3>B.Tech in Information Technology</h3><p>Acropolis Institute of Technology and Research</p></div></section>
   <section class="contact" id="contact"><div class="shell section">${label('Contact')}<h2>Let’s talk software<span>.</span></h2>
