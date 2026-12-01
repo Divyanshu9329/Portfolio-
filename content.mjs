@@ -17,6 +17,11 @@ export const projects = [
     stack: ['React', 'Node.js', 'Express', 'MongoDB', 'WebSockets', 'JWT'],
     panes: ['Workspace', 'Editor', 'Notes', 'Tasks'],
     preview: ['Project workspace', 'Shared editor', 'Review session notes', 'Plan the next task'],
+    system: [
+      ['React workspace', 'Editing, notes, and tasks in the browser.'],
+      ['WebSockets + Express', 'Live updates travel over WebSockets. Express handles workspace and session requests.'],
+      ['MongoDB', 'Stores workspace data and sessions between visits.'],
+    ],
     story: [
       ['The problem', 'A collaborative coding session often spans an editor, a notes app, and a task list. I wanted teammates to have those tools together so decisions and next steps stay close to the code.'],
       ['What I built', 'I built the browser workspace and its modular editing, notes, and task features. I implemented WebSocket-based collaboration with state synchronization and conflict handling, plus JWT authentication and protected routes.'],
@@ -36,6 +41,11 @@ export const projects = [
     repo: 'https://github.com/Divyanshu9329/QuickAI',
     panes: ['AI Tools', 'Write', 'Images', 'Review'],
     preview: ['Tools workspace', 'Draft an article', 'Generate or edit an image', 'Review a résumé'],
+    system: [
+      ['React + Clerk', 'The workspace groups the tools behind a shared sign-in.'],
+      ['Express', 'Validates tool requests and handles provider errors.'],
+      ['AI APIs + PostgreSQL', 'External services perform the AI work. PostgreSQL holds application data.'],
+    ],
     story: [
       ['The problem', 'Writing, image cleanup, and résumé feedback often live in separate tools. QuickAI puts those workflows behind a shared interface and sign-in.'],
       ['What I built', 'I developed the React frontend and Express APIs, integrated third-party AI services, and added validation, error handling, and rate controls. The tools cover article writing, image generation, background and object removal, and résumé review.'],
@@ -54,6 +64,11 @@ export const projects = [
     stack: ['React', 'Node.js', 'Express', 'MySQL', 'REST APIs', 'JWT'],
     panes: ['Operations', 'Inventory', 'Billing', 'Payroll'],
     preview: ['Operations overview', 'Inventory and stock ledger', 'GST billing', 'Payroll administration'],
+    system: [
+      ['React dashboards', 'Staff work across inventory, billing, and payroll views.'],
+      ['Express + JWT', 'REST endpoints apply role-based access to administrative workflows.'],
+      ['MySQL', 'Persists the business records behind the dashboards.'],
+    ],
     story: [
       ['The problem', 'Marble businesses need related stock, billing, and employee records to stay consistent as different people work across operational and administrative workflows.'],
       ['My contribution', 'As a MERN Stack Intern, I contributed to inventory, payroll, GST billing, and stock ledger modules. I developed and documented REST APIs, worked on SQL queries and indexes, and helped debug production issues and release features with the team.'],

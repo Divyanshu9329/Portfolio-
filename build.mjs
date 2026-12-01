@@ -37,6 +37,14 @@ function mockup(project) {
   <figcaption>Concept interface<span>${project.name}</span></figcaption></figure>`;
 }
 
+function projectExhibit(project) {
+  return `<div class="exhibit ${project.slug}">${mockup(project)}
+  <details class="architecture"><summary>See how ${esc(project.name)} works</summary>
+  <ol class="system-flow">${project.system.map(([title, description]) =>
+    `<li><strong>${esc(title)}</strong><p>${esc(description)}</p></li>`).join('')}</ol>
+  </details></div>`;
+}
+
 const home = page({
   title: 'Divyanshu Pandey | Software Engineer',
   description: 'Software engineer in Indore. Explore my work on real-time collaboration, applied AI, and enterprise software.',
@@ -50,11 +58,11 @@ const home = page({
   <div class="profiles">${social()}</div></div>
   <figure class="portrait"><img src="/assets/portrait-960.webp" srcset="/assets/portrait-480.webp 480w, /assets/portrait-960.webp 960w" sizes="(max-width: 760px) 85vw, 36vw" width="960" height="1200" fetchpriority="high" alt="Black-and-white portrait of Divyanshu Pandey in a suit and tie"><figcaption>Divyanshu Pandey <span>Indore, IN</span></figcaption></figure>
   </section>
-  <section class="band" id="work"><div class="shell section">
-  <div class="section-head">${label('Portfolio')}<h2>Selected work<span>.</span></h2></div>
+  <section class="band work-band" id="work"><div class="shell section">
+  <div class="section-head"><h2>Selected work<span>.</span></h2><p>Explore the interfaces and the systems behind them.</p></div>
   ${projects.map(project => `<article class="project">
     <div class="project-copy">${label(project.category)}<h3>${link(workUrl(project),project.name)}</h3><p>${project.summary}</p>${link(workUrl(project),'Read the '+project.name+' case study','text-link')}</div>
-    <a class="project-visual" href="${workUrl(project)}" aria-label="Read the ${project.name} case study">${mockup(project)}</a></article>`).join('')}
+    ${projectExhibit(project)}</article>`).join('')}
   <aside class="other">${label('Additional work')}<div><h3>YouSpot</h3><p>In a three-person team, I worked on a decentralized streaming project with React, Solidity, and IPFS, contributing responsive UI and smart contract integration.</p>${link('https://github.com/Divyanshu9329/YouSpot-Block-a-Thon','View YouSpot on GitHub','text-link')}</div></aside>
   </div></section>
   <section class="shell section split" id="about"><div>${label('About')}<h2>How I work<span>.</span></h2></div>
@@ -83,7 +91,7 @@ function caseStudy(project, next) {
     body:`<article class="shell case">${link('/#work','All work','text-link')}
     <header class="case-head">${label(project.category)}<h1>${project.name}<span>.</span></h1><p class="case-lead">${project.headline}</p>
     ${label(project.status)}${project.repo ? link(project.repo,'View GitHub repository','button') : ''}</header>
-    ${mockup(project)}
+    ${projectExhibit(project)}
     <div class="case-body"><aside class="stack"><h2 class="label">Technology</h2><ul>${project.stack.map(item=>`<li>${item}</li>`).join('')}</ul></aside>
     <div class="narrative">${project.story.map(([heading, body])=>`<section><h2>${esc(heading)}</h2><p>${esc(body)}</p></section>`).join('')}</div></div>
     <div class="case-next">${label('Next project')}${link(workUrl(next),next.name,'next-link')}</div></article>`,
