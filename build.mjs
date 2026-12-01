@@ -2,7 +2,10 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { profile, projects, capabilities } from './content.mjs';
 
-const origin = process.env.PORTFOLIO_ORIGIN || 'https://divyanshu-pandey-engineering.nimblebunting.chatgpt.site';
+const site = new URL(process.env.PORTFOLIO_ORIGIN || 'https://divyanshu-pandey-engineering.nimblebunting.chatgpt.site');
+const basePath = site.pathname.replace(/\/+$/, '');
+const origin = site.origin + basePath;
+const sitePath = path => path.startsWith('/') ? basePath + path : path;
 const dist = new URL('./dist/', import.meta.url);
 const [stylesheet, clientScript] = await Promise.all(['site.css', 'site.js'].map(async name => {
   const path = 'assets/' + name;
@@ -12,15 +15,15 @@ const [stylesheet, clientScript] = await Promise.all(['site.css', 'site.js'].map
 }));
 const routes = [['Home', 'home'], ['Work', 'work'], ['About', 'about'], ['Experience', 'experience'], ['Skills', 'skills'], ['Contact', 'contact']];
 const esc = value => String(value).replace(/[&<>"']/g, character => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[character]));
-const link = (url, label, className = '') => `<a class="${className}" href="${esc(url)}">${esc(label)}</a>`;
+const link = (url, label, className = '') => `<a class="${className}" href="${esc(sitePath(url))}">${esc(label)}</a>`;
 const workUrl = project => `/work/${project.slug}/`;
 const label = value => `<p class="label">${esc(value)}</p>`;
 const social = () => `${link(profile.github, 'GitHub')} ${link(profile.linkedin, 'LinkedIn')}`;
 const nav = `<a class="skip" href="#content">Skip to content</a>
-<header class="top shell"><a class="mark" href="/#home" aria-label="Divyanshu Pandey, home">DP<span>.</span></a>
+<header class="top shell"><a class="mark" href="${sitePath('/#home')}" aria-label="Divyanshu Pandey, home">DP<span>.</span></a>
 <nav aria-label="Main navigation">${routes.map(([name, id]) => link('/#' + id, name)).join('')} ${link(profile.resume, 'Résumé', 'resume-nav')}
 <button type="button" class="theme-toggle" hidden>Light mode</button></nav></header>`;
-const footer = `<footer class="shell footer"><a class="mark" href="/#home">DP<span>.</span></a><span>© 2026 Divyanshu Pandey</span><div>${social()} ${link('/#home', 'Home')}</div></footer>`;
+const footer = `<footer class="shell footer"><a class="mark" href="${sitePath('/#home')}">DP<span>.</span></a><span>© 2026 Divyanshu Pandey</span><div>${social()} ${link('/#home', 'Home')}</div></footer>`;
 
 function page({title, description, path, cover, schema, body}) {
   const url = origin + path;
@@ -42,9 +45,9 @@ function page({title, description, path, cover, schema, body}) {
       !matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('play-intro');
 })();
 </script>
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${stylesheet}">
+<link rel="icon" href="${sitePath('/assets/favicon.svg')}" type="image/svg+xml"><link rel="stylesheet" href="${sitePath(stylesheet)}">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script></head>
-<body${path === '/' ? ' class="portfolio-home"' : ''}>${path === '/' ? '<div class="opening-count" aria-hidden="true"><span class="opening-mark">dp.</span><span class="opening-number">00</span></div>' : ''}${nav}<main id="content">${body}</main>${footer}<script src="${clientScript}" defer></script></body></html>`;
+<body${path === '/' ? ' class="portfolio-home"' : ''}>${path === '/' ? '<div class="opening-count" aria-hidden="true"><span class="opening-mark">dp.</span><span class="opening-number">00</span></div>' : ''}${nav}<main id="content">${body}</main>${footer}<script src="${sitePath(clientScript)}" defer></script></body></html>`;
 }
 
 function mockup(project) {
@@ -73,7 +76,7 @@ const home = page({
   ${label('Software engineer · Indore, India')}
   <div class="hero-stage">
   <h1><span class="hero-first">Divyanshu</span> <span class="hero-last">Pandey<span class="hero-period">.</span></span></h1>
-  <figure class="portrait"><img src="/assets/portrait-960.webp" srcset="/assets/portrait-480.webp 480w, /assets/portrait-960.webp 960w" sizes="(max-width: 760px) 62vw, 32vw" width="960" height="1200" fetchpriority="high" alt="Black-and-white portrait of Divyanshu Pandey in a suit and tie"></figure>
+  <figure class="portrait"><img src="${sitePath('/assets/portrait-960.webp')}" srcset="${sitePath('/assets/portrait-480.webp')} 480w, ${sitePath('/assets/portrait-960.webp')} 960w" sizes="(max-width: 760px) 62vw, 32vw" width="960" height="1200" fetchpriority="high" alt="Black-and-white portrait of Divyanshu Pandey in a suit and tie"></figure>
   <p class="hero-line">Curious by nature.<br><em>An engineer by choice.</em></p>
   <p class="hero-intro">I build for the web and think about what happens behind it, from real-time collaboration to the backend systems that make it work.</p>
   </div>
@@ -101,7 +104,7 @@ const home = page({
   <div class="prose">${label('2022–2026 · Indore')}<h3>B.Tech in Information Technology</h3><p>Acropolis Institute of Technology and Research</p></div></section>
   <section class="contact" id="contact"><div class="shell section">${label('Contact')}<h2>Let’s talk software<span>.</span></h2>
   <p>I’d love to hear about the product you’re building or the engineering problems your team is working on.</p>
-  <div class="actions">${link('mailto:'+profile.email,'Email me','button primary')}<a class="button" href="${profile.resume}" download>Download résumé</a></div>
+  <div class="actions">${link('mailto:'+profile.email,'Email me','button primary')}<a class="button" href="${sitePath(profile.resume)}" download>Download résumé</a></div>
   <div class="profiles">${social()}</div></div></section>`,
 });
 
