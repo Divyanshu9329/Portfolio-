@@ -72,14 +72,12 @@ const home = page({
   body: `<div class="hero-band"><section class="shell hero" id="home">
   ${label('Software engineer · Indore, India')}
   <div class="hero-stage">
-  <div class="hero-copy">
-  <h1>Divyanshu<br>Pandey<span>.</span></h1>
-  <p class="hero-line">I build for the web and think about what happens behind it.</p>
-  ${link('#work','Explore work','hero-work')}
-  </div>
+  <h1><span class="hero-first">Divyanshu</span> <span class="hero-last">Pandey<span class="hero-period">.</span></span></h1>
   <figure class="portrait"><img src="/assets/portrait-960.webp" srcset="/assets/portrait-480.webp 480w, /assets/portrait-960.webp 960w" sizes="(max-width: 760px) 62vw, 32vw" width="960" height="1200" fetchpriority="high" alt="Black-and-white portrait of Divyanshu Pandey in a suit and tie"></figure>
+  <p class="hero-line">Curious by nature.<br><em>An engineer by choice.</em></p>
+  <p class="hero-intro">I build for the web and think about what happens behind it, from real-time collaboration to the backend systems that make it work.</p>
   </div>
-  <div class="hero-bottom"><p>Real-time collaboration, AI tools, and backend systems.</p><div class="profiles">${social()}</div></div>
+  <div class="hero-bottom"><div class="profiles">${social()}</div>${link('#work','Explore work','hero-work')}</div>
   </section></div>
   <section class="band work-band" id="work"><div class="shell section">
   <div class="section-head"><h2>Selected work<span>.</span></h2><p>Explore the interfaces and the systems behind them.</p></div>
