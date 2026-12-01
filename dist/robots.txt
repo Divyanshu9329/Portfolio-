@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://divyanshu-pandey-engineering.nimblebunting.chatgpt.site/sitemap.xml
