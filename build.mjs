@@ -25,7 +25,7 @@ function page({title, description, path, cover, schema, body}) {
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f4f1e9">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script></head>
-<body>${nav}<main id="content">${body}</main>${footer}<script src="/assets/site.js" defer></script></body></html>`;
+<body${path === '/' ? ' class="portfolio-home"' : ''}>${nav}<main id="content">${body}</main>${footer}<script src="/assets/site.js" defer></script></body></html>`;
 }
 
 function mockup(project) {
@@ -50,14 +50,16 @@ const home = page({
   description: 'Software engineer in Indore. Explore my work on real-time collaboration, applied AI, and enterprise software.',
   path: '/', cover: 'portfolio',
   schema: { '@context':'https://schema.org', '@type':'Person', name:profile.name, jobTitle:'Software Engineer', url:origin, image:origin+'/assets/portrait-960.webp', sameAs:[profile.github,profile.linkedin], alumniOf:{'@type':'CollegeOrUniversity',name:'Acropolis Institute of Technology and Research'} },
-  body: `<section class="shell hero" id="home">
-  <div class="hero-copy">${label('Software engineer · Indore, India')}<h1>Divyanshu<br>Pandey<span>.</span></h1>
+  body: `<div class="hero-band"><section class="shell hero" id="home">
+  ${label('Software engineer · Indore, India')}
+  <div class="hero-stage">
+  <figure class="portrait"><img src="/assets/portrait-960.webp" srcset="/assets/portrait-480.webp 480w, /assets/portrait-960.webp 960w" sizes="(max-width: 760px) 62vw, 32vw" width="960" height="1200" fetchpriority="high" alt="Black-and-white portrait of Divyanshu Pandey in a suit and tie"></figure>
+  <h1>Divyanshu<br>Pandey<span>.</span></h1>
   <p class="hero-line">I build for the web and think about what happens behind it.</p>
-  <p class="intro">I’m an early-career software engineer drawn to real-time collaboration, practical AI tools, and the backend systems that make them work.</p>
-  <div class="actions">${link('#work','Explore my work','button primary')} ${link(profile.resume,'View résumé','button')}</div>
-  <div class="profiles">${social()}</div></div>
-  <figure class="portrait"><img src="/assets/portrait-960.webp" srcset="/assets/portrait-480.webp 480w, /assets/portrait-960.webp 960w" sizes="(max-width: 760px) 85vw, 36vw" width="960" height="1200" fetchpriority="high" alt="Black-and-white portrait of Divyanshu Pandey in a suit and tie"><figcaption>Divyanshu Pandey <span>Indore, IN</span></figcaption></figure>
-  </section>
+  ${link('#work','Explore work','hero-work')}
+  </div>
+  <div class="hero-bottom"><p>Real-time collaboration, AI tools, and backend systems.</p><div class="profiles">${social()}</div></div>
+  </section></div>
   <section class="band work-band" id="work"><div class="shell section">
   <div class="section-head"><h2>Selected work<span>.</span></h2><p>Explore the interfaces and the systems behind them.</p></div>
   ${projects.map(project => `<article class="project">
